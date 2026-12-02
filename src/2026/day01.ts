@@ -36,7 +36,9 @@ export function part2(input: string) {
       .reduce((sum, prev) => sum * prev);
   }
 
-export const example = `
+export const examples = [
+  {
+    input: `
 57
 57
 55
@@ -58,5 +60,8 @@ export const example = `
 43
 43
 76
-`;
-export const expected = { part1: 186276, part2: 193050 };
+`,
+    part1: 186276,
+    part2: 193050,
+  },
+];
