@@ -33,10 +33,15 @@ if (!useExample) {
   mod.examples.forEach((ex, i) => {
     // Strip the leading newline so examples can start on the line after the opening backtick.
     const input = ex.input.replace(/^\r?\n/, "").trimEnd();
-    const checked = parts.filter(p => ex[p] !== undefined);
+    const checked = (["part1", "part2"] as const).filter(p => ex[p] !== undefined);
 
     for (const part of checked.length ? checked : parts) {
-      const answer = mod[part]!(input);
+      const solve = mod[part];
+      if (!solve) {
+        console.log(`example ${i + 1} ${part}: not implemented`);
+        continue;
+      }
+      const answer = solve(input);
       const expected = ex[part];
       let line = `example ${i + 1} ${part}: ${answer}`;
       if (expected === undefined) {
