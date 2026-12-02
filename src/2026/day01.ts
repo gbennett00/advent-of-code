@@ -18,6 +18,24 @@ export function part1(input: string) {
     .reduce((sum, prev) => sum * prev);
 }
 
+export function part2(input: string) {
+    const ids = lines(input).map(Number);
+    const map = new Map<number, number>();
+    for (const id of ids) {
+      const curr = map.get(id);
+      if (!curr) {
+        map.set(id, 1);
+      } else {
+        map.set(id, curr + 1);
+      }
+    }
+    return [...map]
+      .sort((a, b) => a[1] - b[1])
+      .slice(0, 3)
+      .map((val) => val[0])
+      .reduce((sum, prev) => sum * prev);
+  }
+
 export const example = `
 57
 57
@@ -41,4 +59,4 @@ export const example = `
 43
 76
 `;
-export const expected = { part1: 186276 };
+export const expected = { part1: 186276, part2: 193050 };
