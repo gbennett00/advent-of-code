@@ -1,15 +1,12 @@
-import { readLines } from "../utils/input";
+import { lines } from "../utils/input";
 
-const year = 2025;
-const day = 3;
-
-const lines = readLines(year, day);
-
-let totalJoltage = 0
-for (const line of lines) {
-    totalJoltage += calculateJoltage(line)
+export function part2(input: string) {
+    let totalJoltage = 0
+    for (const line of lines(input)) {
+        totalJoltage += calculateJoltage(line)
+    }
+    return totalJoltage
 }
-console.log(totalJoltage)
 
 function calculateJoltage(line: string) {
     const maxes = new Array<string>(12).fill('0')

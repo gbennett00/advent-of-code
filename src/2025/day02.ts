@@ -1,20 +1,16 @@
-import { readRanges } from "../utils/input";
+import { ranges } from "../utils/input";
 
-const year = 2025;
-const day = 2;
-
-const ranges = readRanges(year, day);
-
-let sum = 0
-for (const range of ranges) {
-    const start = range[0] ?? 0
-    const end = range[1] ?? 0
-    for (let i = start; i <= end; i++) {
-        if (isInvalidID(i)) sum += i
+export function part2(input: string) {
+    let sum = 0
+    for (const range of ranges(input)) {
+        const start = range[0] ?? 0
+        const end = range[1] ?? 0
+        for (let i = start; i <= end; i++) {
+            if (isInvalidID(i)) sum += i
+        }
     }
+    return sum
 }
-
-console.log("sum: ", sum)
 
 function isInvalidID(num: number) {
     const str = String(num)
