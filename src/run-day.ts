@@ -12,14 +12,16 @@ const day = Number(dayArg);
 const year = Number(yearArg ?? new Date().getFullYear());
 
 if (!day || day < 1 || day > 25) {
-  console.error("Usage: npm run day -- <day> [year] [--example]");
+  console.error("Usage: npm run day -- <day> [year] [--example] [--part1|--part2]");
   process.exit(1);
 }
 
 const dd = String(day).padStart(2, "0");
 const mod: Day = await import(`./${year}/day${dd}.ts`);
 
-const parts = (["part1", "part2"] as const).filter(p => mod[p]);
+const onlyPart = (["part1", "part2"] as const).find(p => args.includes(`--${p}`));
+const allParts = onlyPart ? [onlyPart] : (["part1", "part2"] as const);
+const parts = allParts.filter(p => mod[p]);
 
 if (!useExample) {
   const input = readInput(year, day);
@@ -33,7 +35,10 @@ if (!useExample) {
   mod.examples.forEach((ex, i) => {
     // Strip the leading newline so examples can start on the line after the opening backtick.
     const input = ex.input.replace(/^\r?\n/, "").trimEnd();
-    const checked = (["part1", "part2"] as const).filter(p => ex[p] !== undefined);
+    const checked = allParts.filter(p => ex[p] !== undefined);
+
+    const hasExpected = ex.part1 !== undefined || ex.part2 !== undefined;
+    if (hasExpected && !checked.length) return;
 
     for (const part of checked.length ? checked : parts) {
       const solve = mod[part];
