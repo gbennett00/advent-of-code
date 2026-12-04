@@ -25,7 +25,13 @@ const parts = allParts.filter(p => mod[p]);
 
 if (!useExample) {
   const input = readInput(year, day);
-  for (const part of parts) console.log(`${part}: ${mod[part]!(input)}`);
+  for (const part of parts) {
+    const start = performance.now();
+    const answer = mod[part]!(input);
+    const ms = performance.now() - start;
+    const time = ms < 1000 ? `${ms.toFixed(2)} ms` : `${(ms / 1000).toFixed(2)} s`;
+    console.log(`${part}: ${answer}  (${time})`);
+  }
 } else {
   if (!mod.examples?.length) {
     console.error(`src/${year}/day${dd}.ts has no \`examples\` export`);
