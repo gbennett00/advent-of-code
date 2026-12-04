@@ -1,9 +1,9 @@
-import { grid } from "../utils/input";
+import { grid as getGrid } from "../utils/input";
 
 const TREE = "#";
 
 export function part1(input: string) {
-  const map = grid(input);
+  const map = getGrid(input);
   const xLen = map.length;
   const yLen = map[0]?.length!;
   let count = 0;
@@ -26,26 +26,20 @@ export function part1(input: string) {
 }
 
 export function part2(input: string) {
-  const map = grid(input);
-  const xLen = map.length;
-  const yLen = map[0]?.length!;
+  const grid = getGrid(input);
+  const xLen = grid.length;
+  const yLen = grid[0]?.length!;
   let count = 0;
   for (let x = 0; x < xLen - 1; x++) {
     for (let y = 0; y < yLen - 1; y++) {
-      if (map[x]![y] != TREE) continue;
-      for (let i = x + 1; i < xLen; i++) {
-        for (let j = y; j < yLen; j++) {
-          if (map[i]![j] != TREE) continue;
-          const xD = i - x;
-          const yD = j - y;
+      if (grid[x]![y] != TREE) continue;
+      for (let i = 1; i < xLen; i++) {
+        for (let j = 0; j < i; j++) {
           if (
-            [x - yD, y + xD, i - yD, j + xD].filter(
-              (val) => val >= 0 && val < Math.min(xLen, yLen),
-            ).length != 4
+            get(grid, x + i - j, y + j) == TREE &&
+            get(grid, x + i - 2 * j, y + i) == TREE &&
+            get(grid, x - j, y + i - j) == TREE
           ) {
-            continue;
-          }
-          if (map[x - yD]![y + xD] == TREE && map[i - yD]![j + xD] == TREE) {
             count++;
           }
         }
@@ -54,6 +48,13 @@ export function part2(input: string) {
   }
 
   return count;
+}
+
+function get(grid: string[][], x: number, y: number) {
+  if (x < 0 || y < 0 || x >= grid.length || y >= grid[0]!.length) {
+    return undefined;
+  }
+  return grid[x]![y];
 }
 
 export const examples = [
@@ -216,16 +217,16 @@ export const examples = [
 `,
     part2: 6,
   },
-  //   {
-  //     input: `
-  // #######
-  // #######
-  // #######
-  // #######
-  // #######
-  // #######
-  // #######
-  // `,
-  //     part2: 196,
-  //   },
+  {
+    input: `
+  #######
+  #######
+  #######
+  #######
+  #######
+  #######
+  #######
+  `,
+    part2: 196,
+  },
 ];
